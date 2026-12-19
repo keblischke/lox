@@ -33,9 +33,9 @@ impl Token {
     /// # Examples
     ///
     /// ```
-    /// # use lox::token::{Token, TokenKind};
+    /// # use lox::token::{Keyword, Token, TokenKind};
     /// let token = Token::new(
-    ///     TokenKind::Var,
+    ///     TokenKind::Keyword(Keyword::Var),
     ///     String::from("var"),
     ///     12,
     ///     1,
@@ -59,10 +59,10 @@ impl Token {
     /// # Examples
     ///
     /// ```
-    /// # use lox::token::{Token, TokenKind};
-    /// let token = Token::new(TokenKind::Var, String::from("var"), 12, 1);
+    /// # use lox::token::{Keyword, Token, TokenKind};
+    /// let token = Token::new(TokenKind::Keyword(Keyword::Var), String::from("var"), 12, 1);
     ///
-    /// assert_eq!(token.kind(), &TokenKind::Var);
+    /// assert_eq!(token.kind(), &TokenKind::Keyword(Keyword::Var));
     /// ```
     pub fn kind(&self) -> &TokenKind {
         &self.kind
@@ -77,8 +77,8 @@ impl Token {
     /// # Examples
     ///
     /// ```
-    /// # use lox::token::{Token, TokenKind};
-    /// let token = Token::new(TokenKind::Var, String::from("var"), 12, 1);
+    /// # use lox::token::{Keyword, Token, TokenKind};
+    /// let token = Token::new(TokenKind::Keyword(Keyword::Var), String::from("var"), 12, 1);
     ///
     /// assert_eq!(token.lexeme(), "var");
     /// ```
@@ -95,8 +95,8 @@ impl Token {
     /// # Examples
     ///
     /// ```
-    /// # use lox::token::{Token, TokenKind};
-    /// let token = Token::new(TokenKind::Var, String::from("var"), 12, 1);
+    /// # use lox::token::{Keyword, Token, TokenKind};
+    /// let token = Token::new(TokenKind::Keyword(Keyword::Var), String::from("var"), 12, 1);
     ///
     /// assert_eq!(token.line(), 12);
     /// ```
@@ -113,8 +113,8 @@ impl Token {
     /// # Examples
     ///
     /// ```
-    /// # use lox::token::{Token, TokenKind};
-    /// let token = Token::new(TokenKind::Var, String::from("var"), 12, 1);
+    /// # use lox::token::{Keyword, Token, TokenKind};
+    /// let token = Token::new(TokenKind::Keyword(Keyword::Var), String::from("var"), 12, 1);
     ///
     /// assert_eq!(token.column(), 1);
     /// ```
@@ -126,35 +126,36 @@ impl Token {
 /// Defines the lexical token kinds supported by the Lox language.
 #[derive(Clone, Debug, PartialEq)]
 pub enum TokenKind {
+    /// Reserved words other than literal values.
+    Keyword(Keyword),
+
+    /// Symbolic operators.
+    Operator(Operator),
+
+    /// Delimiters and separators.
+    Punctuation(Punctuation),
+
+    /// Literal values recognized by the parser.
+    Literal(Literal),
+
+    /// A user-defined identifier.
+    Identifier,
+
+    /// Marks the end of the source input.
+    Eof,
+}
+
+/// Reserved words other than literal values.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Keyword {
     /// The `and` keyword, representing logical conjunction.
     And,
-
-    /// The inequality operator (`!=`).
-    BangEqual,
 
     /// The `class` keyword, introducing a class declaration.
     Class,
 
-    /// A comma (`,`).
-    Comma,
-
-    /// A dot (`.`).
-    Dot,
-
     /// The `else` keyword, introducing an alternative branch of an `if` statement.
     Else,
-
-    /// Marks the end of the source input.
-    Eof,
-
-    /// The assignment operator (`=`).
-    Equal,
-
-    /// The equality operator (`==`).
-    EqualEqual,
-
-    /// The `false` keyword, representing the Boolean value false.
-    False,
 
     /// The `for` keyword, introducing a for loop.
     For,
@@ -162,23 +163,51 @@ pub enum TokenKind {
     /// The `fun` keyword, introducing a function declaration.
     Fun,
 
+    /// The `if` keyword, introducing a conditional statement.
+    If,
+
+    /// The `not` keyword, representing logical negation.
+    Not,
+
+    /// The `or` keyword, representing logical disjunction.
+    Or,
+
+    /// The `print` keyword, introducing a print statement.
+    Print,
+
+    /// The `return` keyword, returning control and an optional value from a function.
+    Return,
+
+    /// The `super` keyword, referring to the superclass.
+    Super,
+
+    /// The `this` keyword, referring to the current instance.
+    This,
+
+    /// The `var` keyword, introducing a variable declaration.
+    Var,
+
+    /// The `while` keyword, introducing a while loop.
+    While,
+}
+
+/// Symbolic operators.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Operator {
+    /// The inequality operator (`!=`).
+    BangEqual,
+
+    /// The assignment operator (`=`).
+    Equal,
+
+    /// The equality operator (`==`).
+    EqualEqual,
+
     /// The greater-than operator (`>`).
     Greater,
 
     /// The greater-than-or-equal-to operator (`>=`).
     GreaterEqual,
-
-    /// A user-defined identifier.
-    Identifier,
-
-    /// The `if` keyword, introducing a conditional statement.
-    If,
-
-    /// An opening brace (`{`).
-    LeftBrace,
-
-    /// An opening parenthesis (`(`).
-    LeftParen,
 
     /// The less-than operator (`<`).
     Less,
@@ -189,26 +218,30 @@ pub enum TokenKind {
     /// A minus sign (`-`), representing subtraction or negation.
     Minus,
 
-    /// The `nil` keyword, representing the absence of a value.
-    Nil,
-
-    /// The `not` keyword, representing logical negation.
-    Not,
-
-    /// A numeric literal containing its parsed floating-point value.
-    Number(f64),
-
-    /// The `or` keyword, representing logical disjunction.
-    Or,
-
     /// A plus sign (`+`), representing addition or concatenation.
     Plus,
 
-    /// The `print` keyword, introducing a print statement.
-    Print,
+    /// A slash (`/`), representing division.
+    Slash,
 
-    /// The `return` keyword, returning control and an optional value from a function.
-    Return,
+    /// An asterisk (`*`), representing multiplication.
+    Star,
+}
+
+/// Delimiters and separators.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Punctuation {
+    /// A comma (`,`).
+    Comma,
+
+    /// A dot (`.`).
+    Dot,
+
+    /// An opening brace (`{`).
+    LeftBrace,
+
+    /// An opening parenthesis (`(`).
+    LeftParen,
 
     /// A closing brace (`}`).
     RightBrace,
@@ -218,28 +251,20 @@ pub enum TokenKind {
 
     /// A semicolon (`;`), terminating a statement.
     Semicolon,
+}
 
-    /// A slash (`/`), representing division.
-    Slash,
+/// Literal values recognized by the parser.
+#[derive(Clone, Debug, PartialEq)]
+pub enum Literal {
+    /// A boolean literal, representing its Boolean value.
+    Bool(bool),
 
-    /// An asterisk (`*`), representing multiplication.
-    Star,
+    /// The `nil` keyword, representing the absence of a value.
+    Nil,
+
+    /// A numeric literal containing its parsed floating-point value.
+    Number(f64),
 
     /// A string literal containing its interpreted string value.
     String(String),
-
-    /// The `super` keyword, referring to the superclass.
-    Super,
-
-    /// The `this` keyword, referring to the current instance.
-    This,
-
-    /// The `true` keyword, representing the Boolean value true.
-    True,
-
-    /// The `var` keyword, introducing a variable declaration.
-    Var,
-
-    /// The `while` keyword, introducing a while loop.
-    While,
 }

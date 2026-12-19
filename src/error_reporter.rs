@@ -1,7 +1,7 @@
 //! Error reporting for the Lox interpreter.
 
 /// Tracks whether an error has occurred and reports errors to standard error.
-#[derive(Debug)]
+#[derive(Debug, Default)]
 pub struct ErrorReporter {
     /// Whether an error has been reported since the last reset.
     had_error: bool,
@@ -21,7 +21,7 @@ impl ErrorReporter {
     /// let reporter = ErrorReporter::new();
     /// ```
     pub fn new() -> Self {
-        Self { had_error: false }
+        Self::default()
     }
 
     /// Returns whether an error has been reported since the last reset.

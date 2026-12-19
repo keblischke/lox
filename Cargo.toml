@@ -1,0 +1,12 @@
+[package]
+name = "lox"
+version = "0.1.0"
+edition = "2024"
+description = "An unofficial Rust implementation of Lox based on Robert Nystrom's Crafting Interpreters."
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/keblischke/lox"
+keywords = ["lox", "interpreter", "crafting-interpreters"]
+categories = ["compilers", "interpreters"]
+
+[dependencies]

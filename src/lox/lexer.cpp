@@ -1,4 +1,6 @@
+#include <algorithm>
 #include <format>
+#include <iterator>
 #include <span>
 #include <string>
 #include <string_view>
@@ -8,6 +10,7 @@
 #include "lox/lexer.hpp"
 #include "lox/source/cursor.hpp"
 #include "lox/token/data.hpp"
+#include "lox/token/keywords.hpp"
 
 namespace lox {
 
@@ -182,8 +185,14 @@ void lox::Lexer::scanIdentifier_() {
         this->cursor_.advance();
     }
 
-    const auto keyword = this->keywords_.lookup(this->cursor_.getLexeme());
-    this->addToken_(keyword.value_or(lox::token::Kind::Identifier));
+    const auto lexeme = this->cursor_.getLexeme();
+    const auto it =
+        std::ranges::lower_bound(lox::token::keywords, lexeme, {}, &lox::token::Keyword::lexeme);
+    if (it != std::end(lox::token::keywords) && it->lexeme == lexeme) {
+        this->addToken_(it->kind);
+    } else {
+        this->addToken_(lox::token::Kind::Identifier);
+    }
 }
 
 void lox::Lexer::skipComment_() {

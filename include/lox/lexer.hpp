@@ -8,7 +8,7 @@
 #include "lox/error/reporter.hpp"
 #include "lox/source/cursor.hpp"
 #include "lox/token/data.hpp"
-#include "lox/token/keywords.hpp"
+#include "lox/token/kind.hpp"
 
 namespace lox {
 
@@ -35,9 +35,6 @@ public:
 private:
     /// @brief Reports lexical errors and tracks whether any have occurred.
     lox::error::Reporter& reporter_;
-
-    /// @brief Looks up Lox keywords by their literal spelling.
-    lox::token::Keywords keywords_ = {};
 
     /// @brief Reads source characters and tracks their positions.
     lox::source::Cursor cursor_;

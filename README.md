@@ -114,6 +114,8 @@ formatting rules for C++ code:
 
 - Keep opening braces on the same line as the declaration or control
   statement, as in `class Token {` and `if (done) {`.
+- Always put a line break after the opening brace of a function
+  definition, even for empty functions and inline methods.
 - Put a space before the opening parenthesis in control statements
   such as `if (done)`, but omit it in function declarations and calls
   such as `run(source)`.

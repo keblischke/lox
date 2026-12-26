@@ -6,8 +6,11 @@
 namespace lox {
 
 bool lox::Interpreter::run(std::string_view source) {
+    this->reporter_.reset();
+
     std::cout << source << std::endl;
-    return true;
+
+    return this->reporter_.hadError();
 }
 
 } // namespace lox

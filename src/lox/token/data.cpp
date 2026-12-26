@@ -1,4 +1,4 @@
-#include <cstddef>
+#include <format>
 #include <string>
 #include <string_view>
 
@@ -26,6 +26,19 @@ std::string_view lox::token::Data::getLexeme() const noexcept {
 
 lox::source::Position lox::token::Data::getPosition() const noexcept {
     return this->position_;
+}
+
+std::string lox::token::Data::toString() const {
+    return std::format(
+        "{{ kind: {}, lexeme: {}, position: {} }}",
+        this->kind_,
+        this->lexeme_,
+        this->position_
+    );
+}
+
+std::ostream& lox::token::Data::operator<<(std::ostream& os) const {
+    return os << this->toString();
 }
 
 } // namespace lox::token

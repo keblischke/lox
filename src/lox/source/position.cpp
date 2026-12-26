@@ -1,4 +1,6 @@
 #include <cstddef>
+#include <format>
+#include <string>
 
 #include "lox/source/position.hpp"
 
@@ -25,6 +27,19 @@ void lox::source::Position::advanceLine(std::size_t byteSize) noexcept {
     this->index_ += byteSize;
     this->line_++;
     this->column_ = 1;
+}
+
+std::string lox::source::Position::toString() const {
+    return std::format(
+        "{{ index: {}, line: {}, column: {} }}",
+        this->index_,
+        this->line_,
+        this->column_
+    );
+}
+
+std::ostream& lox::source::Position::operator<<(std::ostream& os) const {
+    return os << this->toString();
 }
 
 } // namespace lox::source

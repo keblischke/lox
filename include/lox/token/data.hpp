@@ -1,7 +1,6 @@
 #ifndef LOX_TOKEN_DATA_HPP
 #define LOX_TOKEN_DATA_HPP
 
-#include <cstddef>
 #include <string>
 #include <string_view>
 
@@ -30,6 +29,15 @@ public:
     /// @brief Gets the file position of the token.
     /// @return The position supplied when this object was created.
     lox::source::Position getPosition() const noexcept;
+
+    /// @brief Gets a string representation of this token.
+    /// @return The token represented as a string.
+    std::string toString() const;
+
+    /// @brief Writes this token to an output stream.
+    /// @param os The output stream to write to.
+    /// @return A reference to the output stream.
+    std::ostream& lox::token::Data::operator<<(std::ostream& os) const;
 
 private:
     /// @brief The kind of this token.

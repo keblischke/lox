@@ -2,6 +2,7 @@
 #define LOX_SOURCE_POSITION_HPP
 
 #include <cstddef>
+#include <string>
 
 namespace lox::source {
 
@@ -30,6 +31,15 @@ public:
     /// @brief Advances the byte offset, moves to the next line and resets the column to one.
     /// @param byteSize The number of bytes consumed by the line ending.
     void advanceLine(std::size_t byteSize) noexcept;
+
+    /// @brief Gets a string representation of this position.
+    /// @return The position represented as a string.
+    std::string toString() const;
+
+    /// @brief Writes this position to an output stream.
+    /// @param os The output stream to write to.
+    /// @return A reference to the output stream.
+    std::ostream& operator<<(std::ostream& os) const;
 
 private:
     /// @brief The current byte offset.

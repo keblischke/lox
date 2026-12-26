@@ -3,7 +3,7 @@
 
 #include <string_view>
 
-#include "error/reporter.hpp"
+#include "lox/error/reporter.hpp"
 
 namespace lox {
 

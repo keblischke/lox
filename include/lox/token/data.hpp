@@ -15,7 +15,7 @@ public:
     /// @brief Creates token data with the given kind, lexeme, and source position.
     /// @param kind The kind of the token.
     /// @param lexeme The token's text, which is copied into this object.
-    /// @param line The token's file position, stored as given.
+    /// @param position The token's file position, stored as given.
     Data(lox::token::Kind kind, std::string_view lexeme, lox::source::Position position);
 
     /// @brief Gets the kind of the token.

@@ -31,7 +31,7 @@ void lox::source::Position::advanceLine(std::size_t byteSize) noexcept {
 
 std::string lox::source::Position::toString() const {
     return std::format(
-        "{{ index: {}, line: {}, column: {} }}",
+        "{{index: {}, line: {}, column: {}}}",
         this->index_,
         this->line_,
         this->column_

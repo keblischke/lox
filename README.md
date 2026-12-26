@@ -150,3 +150,111 @@ The following conventions apply beyond what `clang-format` enforces.
   namespace. For example, use `lox::error::Kind` inside `namespace lox`.
 - Use `this->` to access non-static members of the current object, as
   in `this->currentToken_` and `this->run(source)`.
+
+## Grammar
+
+The grammar is described using Extended Backus–Naur Form (EBNF), a formal
+notation used to define the structure and syntax of programming languages.
+Each rule describes how individual characters, tokens, or other grammar
+rules can be combined.
+
+The following notation is used:
+
+| Notation  | Description                            |
+| --------- | -------------------------------------- |
+| `=`       | Defines a rule.                        |
+| `;`       | Terminates a rule.                     |
+| `"..."`   | Represents literal text.               |
+| `'...'`   | Represents literal text.               |
+| `,`       | Combines elements in sequence.         |
+| `\|`      | Separates alternative elements.        |
+| `( ... )` | Groups elements together.              |
+| `[ ... ]` | Represents an optional element.        |
+| `{ ... }` | Represents zero or more repetitions.   |
+| `-`       | Excludes elements from a rule.         |
+| `? ... ?` | Describes a special sequence in words. |
+
+For example, the following rule describes a sequence of one or more digits
+with an optional fractional part:
+
+```ebnf
+number = digit, { digit }, [ ".", digit, { digit } ] ;
+```
+
+### Lexical Grammar
+
+The lexical grammar defines how individual characters are combined into
+tokens, such as numbers, strings, identifiers, keywords, and operators.
+It also defines whitespace and comments, which are ignored during parsing.
+
+```ebnf
+LEFT_PAREN  = "(" ;
+RIGHT_PAREN = ")" ;
+LEFT_BRACE  = "{" ;
+RIGHT_BRACE = "}" ;
+COMMA       = "," ;
+DOT         = "." ;
+MINUS       = "-" ;
+PLUS        = "+" ;
+SEMICOLON   = ";" ;
+SLASH       = "/" ;
+STAR        = "*" ;
+
+BANG_EQUAL    = "!=" ;
+EQUAL         = "=" ;
+EQUAL_EQUAL   = "==" ;
+GREATER       = ">" ;
+GREATER_EQUAL = ">=" ;
+LESS          = "<" ;
+LESS_EQUAL    = "<=" ;
+
+NUMBER     = digit, { digit }, [ ".", digit, { digit } ] ;
+STRING     = '"', { character - '"' }, '"' ;
+IDENTIFIER = ( ( letter | "_" ), { letter | "_" | digit } ) - keyword ;
+
+AND    = "and" ;
+CLASS  = "class" ;
+ELSE   = "else" ;
+FALSE  = "false" ;
+FUN    = "fun" ;
+FOR    = "for" ;
+IF     = "if" ;
+NIL    = "nil" ;
+NOT    = "not" ;
+OR     = "or" ;
+PRINT  = "print" ;
+RETURN = "return" ;
+SUPER  = "super" ;
+THIS   = "this" ;
+TRUE   = "true" ;
+VAR    = "var" ;
+WHILE  = "while" ;
+
+END_OF_FILE = ? end of input ? ;
+
+digit      = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
+character  = ? any ASCII scalar value ? ;
+letter     = ? ASCII character in the range A-Z or a-z ? ;
+keyword    = AND | CLASS | ELSE | FALSE | FUN | FOR | IF | NIL | NOT | OR |
+             PRINT | RETURN | SUPER | THIS | TRUE | VAR | WHILE ;
+whitespace = " " | "\n" | "\r" | "\t" ;
+comment    = "//", { character - ( "\n" | "\r" | ( "\r", "\n" ) ) } ;
+```
+
+### Syntactic Grammar
+
+The syntactic grammar defines how tokens are combined into valid language
+constructs, such as expressions, statements, and declarations. It describes
+the structural rules that Lox programs must follow.
+
+```ebnf
+expression = equality ;
+equality   = comparison, { ( EQUAL_EQUAL | BANG_EQUAL ), comparison } ;
+comparison = term, { ( LESS | LESS_EQUAL | GREATER | GREATER_EQUAL ), term } ;
+term       = factor, { ( MINUS | PLUS ), factor } ;
+factor     = unary, { ( SLASH | STAR ), unary } ;
+unary      = ( NOT | MINUS ), unary | primary ;
+primary    = ( literal | grouping ) ;
+literal    = NUMBER | STRING | TRUE | FALSE | NIL ;
+grouping   = LEFT_PAREN, expression, RIGHT_PAREN ;
+```

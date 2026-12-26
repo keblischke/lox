@@ -20,7 +20,8 @@ beyond its original specification.
 This implementation differs from the reference implementation in the
 following ways:
 
-- It uses the `not` keyword instead of the `!` operator for boolean negation.
+- The lexer recognizes `not` for boolean negation and rejects a standalone
+  `!`. The inequality operator remains `!=`.
 - It reports column positions in error messages.
 
 ## Usage
@@ -29,7 +30,7 @@ following ways:
 
 - Clang (`clang++`) with support for `-std=c++26`
 - GNU Make and a POSIX shell with `find`, `mkdir`, and `rm`
-- LLVM libc++ with `std::expected` support
+- LLVM libc++
 
 | Platform | Build environment                                                |
 | -------- | ---------------------------------------------------------------- |
@@ -75,16 +76,17 @@ make run ARGS="path/to/script.lox"
 
 ### Running Lox
 
-Lox supports two execution modes: interactive mode (REPL) and script mode.
-
-Run the executable without arguments to start the interactive
-Read-Eval-Print Loop (REPL):
+Run the executable without arguments to start the interactive prompt.
+The lexer scans each line independently. After a lexical error, the
+prompt accepts another line. End the session by sending EOF.
 
 ```sh
 ./build/release/bin/lox
 ```
 
-Pass the path to a Lox script as a command-line argument:
+Pass a file path to scan the entire file in one pass. The program exits
+with a nonzero status if it cannot open or read the file or if the lexer
+reports an error.
 
 ```sh
 ./build/release/bin/lox path/to/script.lox
@@ -102,7 +104,7 @@ resulting object files into a single executable.
 - `include/lox/` contains the project headers. Include them relative
   to `include/`, as in `#include "lox/interpreter.hpp"`.
 - `src/lox/` mirrors the header layout. The `cli/` subdirectory in
-  each tree contains the file handling and REPL code in `lox::cli`.
+  each tree contains the file handling and interactive prompt code in `lox::cli`.
 
 ## Style
 
@@ -147,7 +149,7 @@ The following conventions apply beyond what `clang-format` enforces.
 - Use `camelCase` for variables and parameters, as in `sourcePath`.
 - Append `_` to private member names, as in `currentToken_`.
 - Fully qualify names with their namespaces, even inside the same
-  namespace. For example, use `lox::error::Kind` inside `namespace lox`.
+  namespace. For example, use `lox::token::Kind` inside `namespace lox`.
 - Use `this->` to access non-static members of the current object, as
   in `this->currentToken_` and `this->run(source)`.
 
@@ -185,7 +187,7 @@ number = digit, { digit }, [ ".", digit, { digit } ] ;
 
 The lexical grammar defines how individual characters are combined into
 tokens, such as numbers, strings, identifiers, keywords, and operators.
-It also defines whitespace and comments, which are ignored during parsing.
+The lexer skips whitespace and line comments.
 
 ```ebnf
 LEFT_PAREN  = "(" ;

@@ -151,7 +151,7 @@ std::string lox::token::Data::toString() const {
     }
 
     return std::format(
-        "{{kind: {}, lexeme: \"{}\", position: {}}}",
+        "{{kind: {}, lexeme: \"{:?}\", position: {}}}",
         tokenKindString,
         this->lexeme_,
         this->position_.toString()

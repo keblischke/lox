@@ -2,7 +2,7 @@
 #include <iterator>
 #include <string>
 
-#include "lox/run_prompt.hpp"
+#include "lox/cli/run_prompt.hpp"
 #include "lox/interpreter.hpp"
 
 namespace lox::cli {

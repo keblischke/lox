@@ -27,8 +27,8 @@ following ways:
 ### Requirements
 
 - Clang (`clang++`) with support for `-std=c++26`
-- GNU Make and a POSIX shell with `find`, `mkdir`, `mv`, and `rm`
-- LLVM libc++ with `std::expected` support and the LLVM archiver (`llvm-ar`)
+- GNU Make and a POSIX shell with `find`, `mkdir`, and `rm`
+- LLVM libc++ with `std::expected` support
 
 | Platform | Build environment                                                |
 | -------- | ---------------------------------------------------------------- |
@@ -48,8 +48,8 @@ following ways:
 | `make clean`            | Remove all generated build files.              |
 
 The executable is `build/<mode>/bin/lox` (`lox.exe` on Windows).
-The static library is `build/<mode>/lib/liblox.a`. Object and dependency
-files mirror the source layout under `build/<mode>/obj/`.
+Object and dependency files mirror the layout of `src/` under
+`build/<mode>/obj/`.
 
 The following build modes are available and can be passed via `MODE`:
 
@@ -94,21 +94,14 @@ debug executable.
 
 ## Architecture
 
-The project separates the interpreter library from the command-line
-tool. The tool handles user input and passes Lox source code to the
-interpreter through the library's public interface.
+The Makefile compiles all C++ sources under `src/` and links the
+resulting object files into a single executable.
 
-- `lib/include/lox/` contains the public interpreter headers.
-- `lib/src/lox/` contains the interpreter sources that the Makefile
-  builds into `liblox.a`.
-- `tools/cli/include/lox/` contains headers used only by the CLI. The CLI
-  can use headers from both `lib/include/` and `tools/cli/include/`.
-- `tools/cli/src/lox/` implements file handling and the REPL in the
-  `lox::cli` namespace. The Makefile links these sources and the entry
-  point in `tools/cli/src/main.cpp` with `liblox.a` to produce `lox`.
-- `build/` keeps generated files separate for each build mode. Under
-  `debug/` and `release/`, `bin/` holds the executable, `lib/` holds
-  the static library, and `obj/` holds object and dependency files.
+- `src/main.cpp` is the entry point.
+- `include/lox/` contains the project headers. Include them relative
+  to `include/`, as in `#include "lox/interpreter.hpp"`.
+- `src/lox/` mirrors the header layout. The `cli/` subdirectory in
+  each tree contains the file handling and REPL code in `lox::cli`.
 
 ## Style
 

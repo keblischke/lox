@@ -2,8 +2,8 @@
 #include <filesystem>
 #include <iostream>
 
-#include "lox/run_file.hpp"
-#include "lox/run_prompt.hpp"
+#include "lox/cli/run_file.hpp"
+#include "lox/cli/run_prompt.hpp"
 
 int main(int argc, char* argv[]) {
     if (argc > 2) {

@@ -1,13 +1,10 @@
 NAME       := lox
 
 CXX        := clang++
-AR         := $(shell $(CXX) -print-prog-name=llvm-ar)
 PACKAGES   :=
 
-LIB_SRC    := lib/src
-CLI_SRC    := tools/cli/src
-LIB_INC    := lib/include
-CLI_INC    := tools/cli/include
+SRC_DIR    := src
+INC_DIR    := include
 MODE       ?= debug
 
 TRIPLE     := $(shell $(CXX) -dumpmachine)
@@ -28,21 +25,17 @@ endif
 
 BUILD_DIR  := build/$(MODE)
 BIN_DIR    := $(BUILD_DIR)/bin
-LIB_DIR    := $(BUILD_DIR)/lib
 OBJ_DIR    := $(BUILD_DIR)/obj
 TARGET     := $(BIN_DIR)/$(NAME)$(EXEEXT)
-LIBRARY    := $(LIB_DIR)/lib$(NAME).a
 
-LIB_SRCS   := $(shell find $(LIB_SRC) -name '*.cpp' -type f -print)
-CLI_SRCS   := $(shell find $(CLI_SRC) -type f -name '*.cpp')
-LIB_OBJS   := $(patsubst %.cpp,$(OBJ_DIR)/%.o,$(LIB_SRCS))
-CLI_OBJS   := $(patsubst %.cpp,$(OBJ_DIR)/%.o,$(CLI_SRCS))
-DEPS       := $(LIB_OBJS:.o=.d) $(CLI_OBJS:.o=.d)
+SRCS       := $(shell find $(SRC_DIR) -type f -name '*.cpp')
+OBJS       := $(patsubst $(SRC_DIR)/%.cpp,$(OBJ_DIR)/%.o,$(SRCS))
+DEPS       := $(OBJS:.o=.d)
 
 PKG_CFLAGS := $(if $(PACKAGES),$(shell pkg-config --cflags $(PACKAGES)))
 PKG_LIBS   := $(if $(PACKAGES),$(shell pkg-config --libs $(PACKAGES)))
 
-CPPFLAGS   := -I$(LIB_INC) $(PKG_CFLAGS)
+CPPFLAGS   := -I$(INC_DIR) $(PKG_CFLAGS)
 CXXFLAGS   := -std=c++26 -stdlib=libc++ -Wall -Wextra -Wpedantic -Werror \
               -Wshadow -Wconversion -Wsign-conversion \
               -Wmissing-prototypes -Wformat=2 -Wundef \
@@ -92,18 +85,11 @@ release:
 clean:
 	rm -rf build/
 
-$(TARGET): $(CLI_OBJS) $(LIBRARY)
+$(TARGET): $(OBJS)
 	@mkdir -p $(@D)
 	$(CXX) $(LDFLAGS) $^ $(LDLIBS) -o $@
 
-$(LIBRARY): $(LIB_OBJS) Makefile
-	@mkdir -p $(@D)
-	$(AR) rcs $@.tmp $(LIB_OBJS)
-	mv $@.tmp $@
-
-$(CLI_OBJS): private CPPFLAGS += -I$(CLI_INC)
-
-$(OBJ_DIR)/%.o: %.cpp Makefile
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp Makefile
 	@mkdir -p $(@D)
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -MMD -MP -c $< -o $@
 

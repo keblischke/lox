@@ -1,4 +1,5 @@
 #include <iostream>
+#include <print>
 #include <string_view>
 
 #include "lox/error/reporter.hpp"

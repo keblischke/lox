@@ -1,0 +1,47 @@
+#ifndef LOX_SOURCE_POSITION_HPP
+#define LOX_SOURCE_POSITION_HPP
+
+#include <cstddef>
+
+namespace lox::source {
+
+/// @brief Tracks a zero-based byte offset and a one-based line and column.
+class Position {
+public:
+    /// @brief Creates a position at the start of the source.
+    Position() noexcept = default;
+
+    /// @brief Gets the byte offset.
+    /// @return The current byte offset.
+    std::size_t getIndex() const noexcept;
+
+    /// @brief Gets the line number.
+    /// @return The current line number.
+    std::size_t getLine() const noexcept;
+
+    /// @brief Gets the column number.
+    /// @return The current column number.
+    std::size_t getColumn() const noexcept;
+
+    /// @brief Advances the byte offset and moves to the next column.
+    /// @param byteSize The number of bytes consumed.
+    void advanceColumn(std::size_t byteSize) noexcept;
+
+    /// @brief Advances the byte offset, moves to the next line and resets the column to one.
+    /// @param byteSize The number of bytes consumed by the line ending.
+    void advanceLine(std::size_t byteSize) noexcept;
+
+private:
+    /// @brief The current byte offset.
+    std::size_t index_ = 0;
+
+    /// @brief The current line number.
+    std::size_t line_ = 1;
+
+    /// @brief The current column number.
+    std::size_t column_ = 1;
+};
+
+} // namespace lox::source
+
+#endif

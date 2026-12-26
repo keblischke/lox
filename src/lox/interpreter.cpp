@@ -15,7 +15,7 @@ bool lox::Interpreter::run(std::string_view source) {
     }
 
     for (const auto& token : lexer.getTokens()) {
-        std::cout << token << '\n';
+        std::cout << token.toString() << '\n';
     }
 
     return !this->reporter_.hadError();

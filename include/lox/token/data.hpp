@@ -34,11 +34,6 @@ public:
     /// @return The token represented as a string.
     std::string toString() const;
 
-    /// @brief Writes this token to an output stream.
-    /// @param os The output stream to write to.
-    /// @return A reference to the output stream.
-    std::ostream& operator<<(std::ostream& os) const;
-
 private:
     /// @brief The kind of this token.
     lox::token::Kind kind_;

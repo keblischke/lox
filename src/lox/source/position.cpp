@@ -38,8 +38,4 @@ std::string lox::source::Position::toString() const {
     );
 }
 
-std::ostream& lox::source::Position::operator<<(std::ostream& os) const {
-    return os << this->toString();
-}
-
 } // namespace lox::source

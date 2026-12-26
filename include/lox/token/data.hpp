@@ -5,6 +5,7 @@
 #include <string>
 #include <string_view>
 
+#include "lox/source/position.hpp"
 #include "lox/token/kind.hpp"
 
 namespace lox::token {
@@ -15,9 +16,8 @@ public:
     /// @brief Creates token data with the given kind, lexeme, and source position.
     /// @param kind The kind of the token.
     /// @param lexeme The token's text, which is copied into this object.
-    /// @param line The token's line number, stored as given.
-    /// @param column The token's column number, stored as given.
-    Data(lox::token::Kind kind, std::string_view lexeme, std::size_t line, std::size_t column);
+    /// @param line The token's file position, stored as given.
+    Data(lox::token::Kind kind, std::string_view lexeme, lox::source::Position position);
 
     /// @brief Gets the kind of the token.
     /// @return The token's kind.
@@ -27,13 +27,9 @@ public:
     /// @return A view of the token's lexeme.
     std::string_view getLexeme() const noexcept;
 
-    /// @brief Gets the line number of the token.
-    /// @return The line number supplied when this object was created.
-    std::size_t getLine() const noexcept;
-
-    /// @brief Gets the column number of the token.
-    /// @return The column number supplied when this object was created.
-    std::size_t getColumn() const noexcept;
+    /// @brief Gets the file position of the token.
+    /// @return The position supplied when this object was created.
+    lox::source::Position getPosition() const noexcept;
 
 private:
     /// @brief The kind of this token.
@@ -42,11 +38,8 @@ private:
     /// @brief The text of this token.
     std::string lexeme_;
 
-    /// @brief The line number of this token.
-    std::size_t line_;
-
-    /// @brief The column number of this token.
-    std::size_t column_;
+    /// @brief The file position of this token.
+    lox::source::Position position_;
 };
 
 } // namespace lox::token

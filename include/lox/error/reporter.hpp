@@ -1,8 +1,9 @@
 #ifndef LOX_ERROR_REPORTER_HPP
 #define LOX_ERROR_REPORTER_HPP
 
-#include <cstddef>
 #include <string_view>
+
+#include "lox/source/position.hpp"
 
 namespace lox::error {
 
@@ -18,9 +19,8 @@ public:
 
     /// @brief Report an error to standard error and update the error state.
     /// @param message The error message.
-    /// @param line The line number where the error occurred.
-    /// @param column The column number where the error occurred.
-    void report(std::string_view message, std::size_t line, std::size_t column);
+    /// @param position The file position where the error occurred.
+    void report(std::string_view message, lox::source::Position position);
 
 private:
     /// @brief Whether an error has been reported since the last reset.

@@ -1,8 +1,8 @@
-#include <cstddef>
 #include <iostream>
 #include <string_view>
 
 #include "lox/error/reporter.hpp"
+#include "lox/source/position.hpp"
 
 namespace lox {
 
@@ -14,10 +14,16 @@ void lox::error::Reporter::reset() noexcept {
     this->hadError_ = false;
 }
 
-void lox::error::Reporter::report(std::string_view message, std::size_t line, std::size_t column) {
+void lox::error::Reporter::report(std::string_view message, lox::source::Position position) {
     this->hadError_ = true;
 
-    std::println(std::cerr, "Error at {}:{} -> {}", line, column, message);
+    std::println(
+        std::cerr,
+        "Error at {}:{} -> {}",
+        position.getLine(),
+        position.getColumn(),
+        message
+    );
 }
 
 } // namespace lox

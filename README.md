@@ -21,6 +21,7 @@ This implementation differs from the reference implementation in the
 following ways:
 
 - It uses the `not` keyword instead of the `!` operator for boolean negation.
+- It reports column positions in error messages.
 
 ## Usage
 

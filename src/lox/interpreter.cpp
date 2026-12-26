@@ -10,7 +10,7 @@ bool lox::Interpreter::run(std::string_view source) {
 
     std::cout << source << std::endl;
 
-    return this->reporter_.hadError();
+    return !this->reporter_.hadError();
 }
 
 } // namespace lox

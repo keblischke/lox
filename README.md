@@ -98,13 +98,14 @@ The project separates the interpreter library from the command-line
 tool. The tool handles user input and passes Lox source code to the
 interpreter through the library's public interface.
 
-- `include/lox/` contains the interpreter headers and the CLI headers
-  in `include/lox/cli/`. Include headers relative to `include/`.
-- `src/lox/` mirrors the header layout. The Makefile builds the
-  interpreter sources into `liblox.a`, excluding the `cli/` directory.
-- `src/lox/cli/` implements file handling and the REPL in the
+- `lib/include/lox/` contains the public interpreter headers.
+- `lib/src/lox/` contains the interpreter sources that the Makefile
+  builds into `liblox.a`.
+- `tools/cli/include/lox/` contains headers used only by the CLI. The CLI
+  can use headers from both `lib/include/` and `tools/cli/include/`.
+- `tools/cli/src/lox/` implements file handling and the REPL in the
   `lox::cli` namespace. The Makefile links these sources and the entry
-  point in `src/main.cpp` with `liblox.a` to produce `lox`.
+  point in `tools/cli/src/main.cpp` with `liblox.a` to produce `lox`.
 - `build/` keeps generated files separate for each build mode. Under
   `debug/` and `release/`, `bin/` holds the executable, `lib/` holds
   the static library, and `obj/` holds object and dependency files.

@@ -4,7 +4,7 @@
 #include <iterator>
 #include <string>
 
-#include "lox/cli/run_file.hpp"
+#include "lox/run_file.hpp"
 #include "lox/interpreter.hpp"
 
 namespace lox::cli {

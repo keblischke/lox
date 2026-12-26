@@ -136,9 +136,12 @@ formatting rules for C++ code:
 
 The following conventions apply beyond what `clang-format` enforces.
 
-- Add a brief documentation comment to every declaration except local
-  variables and functions. Describe its purpose in one line whenever
-  possible, highlighting details the signature alone does not convey.
+- Use `///` Doxygen comments for every declaration except local
+  variables and local functions. Start with `@brief` and summarize the
+  purpose in one line whenever possible. For functions and methods,
+  document each parameter with `@param` and any return value with
+  `@return`. Describe observable behavior and details the signature
+  leaves open, such as whether line numbers start at zero or one.
 - Use `snake_case` for file names, as in `token_type.hpp`.
 - Use `camelCase` for variables and parameters, as in `sourcePath`.
 - Append `_` to private member names, as in `currentToken_`.

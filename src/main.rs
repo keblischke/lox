@@ -1,6 +1,3 @@
-mod error;
-mod source;
-
-pub fn main() {
+fn main() {
     println!("Hello, Lox!");
 }

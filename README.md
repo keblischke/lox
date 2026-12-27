@@ -31,16 +31,17 @@ Cargo and support for Rust 2024 (Rust 1.101 or newer).
 
 | Cargo command           | Description                       |
 | ----------------------- | --------------------------------- |
-| `cargo build`           | Build the debug executable.       |
+| `cargo build`           | Build the library and executable. |
 | `cargo run`             | Build and run in debug mode.      |
-| `cargo build --release` | Build an optimized executable.    |
+| `cargo build --release` | Build both in release mode.       |
 | `cargo run --release`   | Build and run in release mode.    |
 | `cargo check`           | Check the code without linking.   |
 | `cargo test`            | Run the tests.                    |
 | `cargo clean`           | Remove Cargo build artifacts.     |
 
-By default, Cargo writes the executable to `target/debug/lox` or
-`target/release/lox` (`lox.exe` on Windows).
+Use `cargo build --release --lib` to build the Rust library
+(`target/release/liblox.rlib`) or `cargo build --release --bin lox` to build
+the executable (`target/release/lox`, or `lox.exe` on Windows).
 
 ## Grammar
 

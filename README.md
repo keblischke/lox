@@ -20,9 +20,9 @@ beyond its original specification.
 This implementation differs from the reference implementation in the
 following ways:
 
-- The lexer recognizes `not` for boolean negation and rejects a standalone
-  `!`. The inequality operator remains `!=`.
-- It reports column positions in error messages.
+- UTF-8 encoding is supported for text files ans strings.
+- The lexer recognizes `not` for boolean negation and rejects a standalone `!`.
+- The error reporter also reports column positions in error messages.
 
 ## Usage
 
@@ -124,8 +124,8 @@ WHILE  = "while" ;
 END_OF_FILE = ? end of input ? ;
 
 digit      = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
-character  = ? any ASCII scalar value ? ;
-letter     = ? ASCII character in the range A-Z or a-z ? ;
+character  = ? any UTF-8 character ? ;
+letter     = ? UTF-8 character in the range A-Z or a-z ? ;
 keyword    = AND | CLASS | ELSE | FALSE | FUN | FOR | IF | NIL | NOT | OR |
              PRINT | RETURN | SUPER | THIS | TRUE | VAR | WHILE ;
 whitespace = " " | "\n" | "\r" | "\t" ;

@@ -6,8 +6,8 @@ use crate::source::Position;
 ///
 /// Navigation treats CR, LF and CRLF as a single LF. Lexemes retain the original bytes.
 #[derive(Clone, Debug)]
-pub struct Cursor<'a> {
-    source: &'a str,
+pub struct Cursor<'source> {
+    source: &'source str,
     start: Position,
     current: Position,
 }

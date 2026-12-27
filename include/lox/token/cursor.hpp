@@ -67,6 +67,16 @@ private:
     std::size_t index_ = 0;
 };
 
+template <std::same_as<lox::token::Kind>... TokenKinds>
+bool lox::token::Cursor::match(TokenKinds... tokenKinds) noexcept {
+    if (!this->isAtEnd() && (this->check(tokenKinds) || ...)) {
+        this->advance();
+        return true;
+    }
+
+    return false;
+}
+
 } // namespace lox::token
 
 #endif

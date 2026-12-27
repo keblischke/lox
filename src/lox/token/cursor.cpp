@@ -1,5 +1,4 @@
 #include <assert.h>
-#include <concepts>
 #include <cstddef>
 #include <optional>
 #include <span>
@@ -27,16 +26,6 @@ const lox::token::Data& lox::token::Cursor::advance() noexcept {
     }
 
     return token;
-}
-
-template <std::same_as<lox::token::Kind>... TokenKinds>
-bool lox::token::Cursor::match(TokenKinds... tokenKinds) noexcept {
-    if (!this->isAtEnd() && (this->check(tokenKinds) || ...)) {
-        this->advance();
-        return true;
-    }
-
-    return false;
 }
 
 bool lox::token::Cursor::check(lox::token::Kind tokenKind) const noexcept {

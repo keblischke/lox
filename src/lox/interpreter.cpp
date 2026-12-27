@@ -1,8 +1,10 @@
 #include <iostream>
 #include <string_view>
 
+#include "lox/ast/expression/visitor/printer.hpp"
 #include "lox/interpreter.hpp"
 #include "lox/lexer.hpp"
+#include "lox/parser.hpp"
 
 namespace lox {
 
@@ -14,11 +16,16 @@ bool lox::Interpreter::run(std::string_view source) {
         return false;
     }
 
-    for (const auto& token : lexer.getTokens()) {
-        std::cout << token.toString() << '\n';
+    lox::Parser parser{lexer.getTokens(), this->reporter_};
+    auto expression = parser.run();
+    if (expression == nullptr) {
+        return false;
     }
 
-    return !this->reporter_.hadError();
+    lox::ast::expression::visitor::Printer printer{};
+    std::cout << printer.print(*expression) << std::endl;
+
+    return true;
 }
 
 } // namespace lox

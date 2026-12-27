@@ -52,6 +52,15 @@ std::optional<const lox::token::Data&> lox::token::Cursor::peekPrevious() const 
     }
 }
 
+std::optional<const lox::token::Data&>
+lox::token::Cursor::consumeIf(lox::token::Kind tokenKind) noexcept {
+    if (this->check(tokenKind)) {
+        return this->advance();
+    } else {
+        return {};
+    }
+}
+
 bool lox::token::Cursor::isAtEnd() const noexcept {
     return this->peek().getKind() == lox::token::Kind::EndOfFile;
 }

@@ -52,6 +52,12 @@ public:
     /// @return The last consumed token, or an empty value if no token has been consumed.
     std::optional<const lox::token::Data&> peekPrevious() const noexcept;
 
+    /// @brief Consumes the next token if it has the given kind.
+    /// @param tokenKind The token kind to match.
+    /// @return The matching token, or an empty value if it does not match. `EndOfFile` is
+    /// returned without advancing the cursor.
+    std::optional<const lox::token::Data&> consumeIf(lox::token::Kind tokenKind) noexcept;
+
     /// @brief Checks whether the next token is the `EndOfFile` token.
     /// @return Whether the cursor has reached the end of the input.
     bool isAtEnd() const noexcept;

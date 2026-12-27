@@ -1,0 +1,16 @@
+[package]
+name = "lox"
+version = "0.1.0"
+authors = ["Kevin Blischke"]
+edition = "2024"
+rust-version = "1.101"
+default-run = "lox"
+
+description = "An unofficial implementation of the Lox programming language, based on Crafting Interpreters by Robert Nystrom."
+readme = "README.md"
+repository = "https://github.com/keblischke/lox"
+license-file = "LICENSE.md"
+keywords = ["lox", "compiler", "interpreter", "crafting-interpreters"]
+categories = ["command-line-utilities"]
+
+[dependencies]

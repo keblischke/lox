@@ -2,7 +2,7 @@
 
 ## Attribution
 
-This project is an unofficial educational C++ implementation of the Lox
+This project is an unofficial educational Rust implementation of the Lox
 programming language, based on the projects presented in
 *Crafting Interpreters* by Robert Nystrom.
 
@@ -21,7 +21,7 @@ illustrations, or website design.
 
 Copyright (c) 2015 Robert Nystrom (original source code)
 
-Copyright (c) 2026 Kevin Blischke (C++ implementation and additional features)
+Copyright (c) 2026 Kevin Blischke (Rust implementation and additional features)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

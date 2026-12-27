@@ -1,132 +1,29 @@
-# Build directories
+# Cargo build artifacts
+/target/
+
+# Previous C++ builds
 /build/
-/bin/
-/obj/
-/out/
-/dist/
-/cmake-build-*/
 
-# Object files
-*.o
-*.obj
-*.lo
-*.slo
+# Rust source backups
+**/*.rs.bk
 
-# Dependency files
-*.d
-
-# Precompiled headers and Clang modules
-*.gch
-*.pch
-*.pcm
-ModuleCache/
-ModuleCache.noindex/
-
-# Clang diagnostics and optimization records
-*.dia
-*.opt.yaml
-*.opt.bitstream
-
-# LLVM bitcode and LTO intermediates
-*.bc
-*.lto.ld
-.thinlto-cache/
-ThinLTOCache/
-
-# Static libraries
-*.a
-*.lib
-*.la
-
-# Shared libraries
-*.so
-*.so.*bc
-*.dylib
-*.dll
-
-# Executables
-*.exe
-*.out
-*.app
-*.elf
-
-# Debug files
-*.pdb
-*.ilk
-*.idb
-*.dSYM/
-*.su
-*.dwo
-
-# CMake
-CMakeCache.txt
-CMakeFiles/
-CMakeScripts/
-CMakeUserPresets.json
-cmake_install.cmake
-CTestTestfile.cmake
-CPackConfig.cmake
-CPackSourceConfig.cmake
-install_manifest.txt
-compile_commands.json
-Testing/
-_deps/
-
-# Ninja
-.ninja_deps
-.ninja_log
-build.ninja
-rules.ninja
-
-# Code coverage
-*.gcno
-*.gcda
-*.gcov
+# Code coverage and profiling
+/coverage/
 *.profraw
 *.profdata
-*.sancov
-/coverage/
-
-# Sanitizer reports
-asan.log.*
-lsan.log.*
-msan.log.*
-tsan.log.*
-ubsan.log.*
-
-# Profiling
-gmon.out
 perf.data
 perf.data.old
-callgrind.out.*
 
-# Core dumps
-/core
-/core.[0-9]*
-*.dmp
-
-# Visual Studio
+# Editors
 .vs/
-*.vcxproj.user
-*.suo
-*.user
-*.VC.db
-*.VC.opendb
-
-# JetBrains IDEs
 .idea/
-
-# Editor caches
 .cache/
-.clangd/
 *.swp
 *.swo
 *~
 
-# Logs
+# Logs and local environment
 *.log
-
-# Local environment
 .env
 .env.*
 !.env.example

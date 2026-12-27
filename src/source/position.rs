@@ -3,7 +3,7 @@
 use std::fmt;
 
 /// Tracks a zero-based byte offset and a one-based line and column.
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
 pub struct Position {
     index: usize,
     line: usize,

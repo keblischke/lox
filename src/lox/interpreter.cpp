@@ -16,7 +16,12 @@ bool lox::Interpreter::run(std::string_view source) {
         return false;
     }
 
-    lox::Parser parser{lexer.getTokens(), this->reporter_};
+    const auto tokens = lexer.getTokens();
+    if (tokens.size() == 1) {
+        return true;
+    }
+
+    lox::Parser parser{tokens, this->reporter_};
     auto expression = parser.run();
     if (expression == nullptr) {
         return false;

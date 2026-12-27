@@ -188,4 +188,34 @@ lox::Parser::Expression lox::Parser::parsePrimary_() {
     return nullptr;
 }
 
+void lox::Parser::synchronize_() {
+    this->cursor_.advance();
+
+    if (!this->cursor_.peekPrevious().has_value()) {
+        return;
+    }
+
+    while (!this->cursor_.isAtEnd()) {
+        auto tokenKind = this->cursor_.peekPrevious().value().getKind();
+
+        if (tokenKind == lox::token::Kind::Semicolon) {
+            return;
+        }
+
+        switch (tokenKind) {
+        case lox::token::Kind::Class:
+        case lox::token::Kind::Fun:
+        case lox::token::Kind::Var:
+        case lox::token::Kind::For:
+        case lox::token::Kind::If:
+        case lox::token::Kind::While:
+        case lox::token::Kind::Print:
+        case lox::token::Kind::Return:
+            return;
+        }
+
+        this->cursor_.advance();
+    }
+}
+
 } // namespace lox

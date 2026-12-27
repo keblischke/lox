@@ -66,6 +66,10 @@ private:
     /// @brief Parses a literal or a parenthesized expression.
     /// @return The literal or grouping node, or `nullptr` on failure.
     Expression parsePrimary_();
+
+    /// @brief Advances to a statement boundary to recover from a syntax error.
+    /// @details Stops after a semicolon or before a token that can begin a statement.
+    void synchronize_();
 };
 
 } // namespace lox

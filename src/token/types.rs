@@ -1,17 +1,13 @@
-#ifndef LOX_TOKEN_KIND_HPP
-#define LOX_TOKEN_KIND_HPP
+use super::macros::tokens;
 
-namespace lox::token {
-
-/// @brief The kind of a token.
-enum class Kind {
+tokens! {
     And,
     BangEqual,
     Class,
     Comma,
     Dot,
     Else,
-    EndOfFile,
+    Eof,
     Equal,
     EqualEqual,
     False,
@@ -22,7 +18,7 @@ enum class Kind {
     Identifier,
     If,
     LeftBrace,
-    LeftParenthesis,
+    LeftParen,
     Less,
     LessEqual,
     Minus,
@@ -32,9 +28,9 @@ enum class Kind {
     Or,
     Plus,
     Print,
-    Return,
     RightBrace,
-    RightParenthesis,
+    RightParen,
+    Return,
     Semicolon,
     Slash,
     Star,
@@ -44,7 +40,4 @@ enum class Kind {
     True,
     Var,
     While,
-};
-} // namespace lox::token
-
-#endif
+}

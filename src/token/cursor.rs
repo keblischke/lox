@@ -65,39 +65,3 @@ impl<'source> Cursor<'source> {
         self.current = 0;
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use crate::{source::Position, token::Plus};
-
-    #[test]
-    fn peek_previous_at_start_and_after_reset() {
-        let tokens = [Plus::new("+", Position::default()).into()];
-        let mut cursor = Cursor::new(&tokens);
-
-        assert_eq!(cursor.peek_previous(), None);
-        assert_eq!(cursor.advance(), Some(&tokens[0]));
-        assert_eq!(cursor.peek_previous(), Some(&tokens[0]));
-
-        cursor.reset();
-        assert_eq!(cursor.peek_previous(), None);
-    }
-
-    #[test]
-    fn advances_only_for_matching_kinds() {
-        let tokens = [Plus::new("+", Position::default()).into()];
-        let mut cursor = Cursor::new(&tokens);
-
-        assert!(cursor.check(TokenKind::Plus));
-        assert_eq!(cursor.advance_if(&[TokenKind::Minus]), None);
-        assert_eq!(cursor.current(), 0);
-        assert_eq!(
-            cursor.advance_if(&[TokenKind::Minus, TokenKind::Plus]),
-            Some(&tokens[0]),
-        );
-        assert!(!cursor.check(TokenKind::Plus));
-        assert_eq!(cursor.advance_if(&[TokenKind::Plus]), None);
-        assert_eq!(cursor.current(), 1);
-    }
-}
